@@ -228,3 +228,25 @@
 .form-control:user-valid {
   border-color: rgba(56, 189, 248, 0.55);
 }
+
+/* Testimonials grid with row subgrid so stars, quotes, and attributions align across sibling cards */
+.testimonials-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+}
+
+@media (min-width: 48rem) {
+  .testimonials-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.testimonial-card {
+  display: grid;
+  grid-row: span 3;
+  /* Same-cascade fallback: ignored when subgrid is supported. */
+  grid-template-rows: auto 1fr auto;
+  grid-template-rows: subgrid;
+  row-gap: 1.5rem;
+}

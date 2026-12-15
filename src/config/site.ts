@@ -19,12 +19,21 @@ export const SITE_CONFIG = {
     web3FormsAccessKey: import.meta.env.PUBLIC_WEB3FORMS_KEY ?? '',
     formspreeEndpoint: import.meta.env.PUBLIC_FORMSPREE_ENDPOINT ?? '',
   },
-  testimonial: {
-    // Intentionally locale-invariant original German quote per ADR-0002 & SPEC-0001 REQ "Customer Review Section"
-    quoteDe:
-      'Katarina ist ein Profi von A-Z. Sie arbeitet exakt, rasch und zuverlässig. Ich freue mich auf weitere Projekte mit FutureWare!',
-    author: 'Mario Bianchi',
-    websiteUrl: 'https://rockylith.ch/',
-    websiteLabel: 'rockylith.ch',
-  },
+  testimonials: [
+    // Intentionally locale-invariant original German quotes per ADR-0002 & SPEC-0001 REQ "Customer Review Section"
+    {
+      quoteDe:
+        'Katarina ist ein Profi von A-Z. Sie arbeitet exakt, rasch und zuverlässig. Ich freue mich auf weitere Projekte mit FutureWare!',
+      author: 'Mario Bianchi',
+      websiteUrl: 'https://rockylith.ch/',
+      websiteLabel: 'rockylith.ch',
+    },
+    {
+      quoteDe:
+        'Die Arbeit von Katarina entspricht voll und ganz meinen Erwartungen. Sie ist sehr gut auf meine Wünsche eingegangen und ich bin mit dem Ergebnis sehr zufrieden. Ich werde auch weiterhin ein Kunde von ihr sein.',
+      author: 'Markus Bonderer',
+      websiteUrl: 'https://virewa.ch/',
+      websiteLabel: 'virewa.ch',
+    },
+  ],
 } as const;

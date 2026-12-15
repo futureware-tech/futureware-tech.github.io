@@ -267,43 +267,49 @@ const accentStyles = {
 </section>
 
 <section id="testimonials" class="py-20 bg-gray-900/40 backdrop-blur-sm border-t border-gray-800">
-  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
     <h2 class="text-3xl md:text-4xl font-bold mb-3">{t.testimonial.heading}</h2>
     <p class="text-gray-400 mb-12">{t.testimonial.subheading}</p>
 
-    <figure class="bg-gray-950 p-8 md:p-12 rounded-2xl border border-gray-800 glow-card relative">
-      <div aria-hidden="true" class="flex justify-center gap-1.5 text-brand-400 mb-6 text-lg">
-        <span>&#9733;</span>
-        <span>&#9733;</span>
-        <span>&#9733;</span>
-        <span>&#9733;</span>
-        <span>&#9733;</span>
-      </div>
+    <div class="testimonials-grid">
+      {
+        SITE_CONFIG.testimonials.map((item) => (
+          <figure class="testimonial-card bg-gray-950 p-8 md:p-10 rounded-2xl border border-gray-800 glow-card relative">
+            <div aria-hidden="true" class="flex justify-center gap-1.5 text-brand-400 text-lg">
+              <span>&#9733;</span>
+              <span>&#9733;</span>
+              <span>&#9733;</span>
+              <span>&#9733;</span>
+              <span>&#9733;</span>
+            </div>
 
-      <blockquote
-        cite={SITE_CONFIG.testimonial.websiteUrl}
-        lang="de"
-        class="text-xl md:text-2xl font-medium text-gray-100 leading-relaxed mb-6"
-      >
-        <p>&bdquo;{SITE_CONFIG.testimonial.quoteDe}&ldquo;</p>
-      </blockquote>
+            <blockquote
+              cite={item.websiteUrl}
+              lang="de"
+              class="text-lg md:text-xl font-medium text-gray-100 leading-relaxed"
+            >
+              <p>&bdquo;{item.quoteDe}&ldquo;</p>
+            </blockquote>
 
-      <figcaption class="flex flex-col sm:flex-row items-center justify-center gap-2 text-sm text-gray-400">
-        <span class="font-semibold text-white">{SITE_CONFIG.testimonial.author}</span>
-        <span aria-hidden="true" class="hidden sm:inline text-gray-600">&middot;</span>
-        <cite class="not-italic">
-          <a
-            href={SITE_CONFIG.testimonial.websiteUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="text-brand-400 hover:text-brand-100 transition-colors underline underline-offset-4"
-          >
-            {SITE_CONFIG.testimonial.websiteLabel}
-            <span class="visually-hidden"> {t.a11y.externalNewTab}</span>
-          </a>
-        </cite>
-      </figcaption>
-    </figure>
+            <figcaption class="flex flex-col sm:flex-row items-center justify-center gap-2 text-sm text-gray-400">
+              <span class="font-semibold text-white">{item.author}</span>
+              <span aria-hidden="true" class="hidden sm:inline text-gray-600">&middot;</span>
+              <cite class="not-italic">
+                <a
+                  href={item.websiteUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-brand-400 hover:text-brand-100 transition-colors underline underline-offset-4"
+                >
+                  {item.websiteLabel}
+                  <span class="visually-hidden"> {t.a11y.externalNewTab}</span>
+                </a>
+              </cite>
+            </figcaption>
+          </figure>
+        ))
+      }
+    </div>
   </div>
 </section>
 
